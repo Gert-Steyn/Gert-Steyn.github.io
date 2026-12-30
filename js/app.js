@@ -70,8 +70,6 @@
   function applyTheme(theme, notify = true) {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('portfolio_theme', theme);
-    const toggle = $('darkModeToggle');
-    if (toggle) toggle.checked = theme === 'dark';
 
     const icon = $('themeIconSvg');
     if (icon) {
@@ -766,9 +764,6 @@
     };
     $('headerThemeBtn').addEventListener('click', toggleTheme);
     $('railThemeBtn').addEventListener('click', toggleTheme);
-    $('darkModeToggle').addEventListener('change', (e) => {
-      applyTheme(e.target.checked ? 'dark' : 'light');
-    });
 
     // Preference toggles
     $('hideForksToggle').addEventListener('change', (e) => {
